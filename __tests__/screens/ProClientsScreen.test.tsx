@@ -16,6 +16,11 @@ jest.mock('@react-navigation/native', () => {
   };
 });
 
+const mockSwitchMode = jest.fn(async () => {});
+jest.mock('../../src/context/AccountModeContext', () => ({
+  useAccountMode: () => ({ currentMode: 'stylist', switchMode: mockSwitchMode, stylistAllowed: true }),
+}));
+
 const mockStatus = jest.fn();
 const mockAccept = jest.fn();
 const mockConnections = jest.fn();
@@ -128,6 +133,7 @@ beforeEach(() => {
   counter = 0;
   mockNavigate.mockReset();
   mockGoBack.mockReset();
+  mockSwitchMode.mockClear();
   mockStatus.mockReset().mockResolvedValue(status());
   mockAccept.mockReset().mockResolvedValue(undefined);
   mockConnections.mockReset().mockResolvedValue([]);
@@ -231,6 +237,21 @@ describe('ProClientsScreen: the list', () => {
       expect(has('Open Fresh')).toBe(true);
       expect(has('Open Stale')).toBe(false);
     });
+  });
+});
+
+describe('ProClientsScreen: the way back to the closet', () => {
+  it('has a button in the header that leaves the workspace for the personal closet', async () => {
+    const { press, has } = await mount();
+    expect(has('Back to my closet')).toBe(true);
+    await press('Back to my closet');
+    expect(mockSwitchMode).toHaveBeenCalledWith('user');
+  });
+
+  it('is there even while access is still being read, so nobody is stuck in the workspace', async () => {
+    mockStatus.mockReset().mockReturnValue(new Promise(() => {}));
+    const { has } = await mount();
+    expect(has('Back to my closet')).toBe(true);
   });
 });
 

@@ -24,6 +24,11 @@ const mockNavigation = { navigate: mockNavigate };
 const mockProBadge = jest.fn();
 const mockSwapBadge = jest.fn();
 
+let mockAccountMode: any = { currentMode: 'user', stylistAllowed: false };
+const mockSwitchMode = jest.fn(async () => {});
+jest.mock('../../src/context/AccountModeContext', () => ({
+  useAccountMode: () => ({ ...mockAccountMode, switchMode: mockSwitchMode }),
+}));
 jest.mock('../../src/config/features', () => ({ PRO_MODES_ENABLED: true }));
 jest.mock('../../src/config/supabase', () => ({
   supabase: {
@@ -133,6 +138,8 @@ beforeEach(async () => {
   mockSession = null;
   mockFocus.current = null;
   mockFocusOrder.length = 0;
+  mockAccountMode = { currentMode: 'user', stylistAllowed: false };
+  mockSwitchMode.mockClear();
   mockNavigate.mockReset();
   mockProBadge.mockReset().mockResolvedValue(0);
   mockSwapBadge.mockReset().mockResolvedValue(0);
@@ -337,6 +344,40 @@ describe('Home with the cell present: the other Home suites\' expectations', () 
     expect(t).toContain("Couldn't refresh your wardrobe and outfits");
     expect(t).toMatch(/2\s+Items/);
     expect(t).toContain('Work with a stylist');
+  });
+});
+
+describe('Home: the Workspace cell for a stylist', () => {
+  const cell = (tree: renderer.ReactTestRenderer) => byLabel(tree, 'Workspace, Your clients');
+
+  it('is not there for someone who is not a stylist', async () => {
+    signIn();
+    const tree = await mount();
+    expect(cell(tree)).toHaveLength(0);
+    expect(text(tree)).not.toContain('Workspace');
+  });
+
+  it('is there for a stylist the server allows, and opens the stylist workspace', async () => {
+    signIn();
+    mockAccountMode = { currentMode: 'user', stylistAllowed: true };
+    const tree = await mount();
+    const found = cell(tree);
+    expect(found.length).toBeGreaterThan(0);
+    await act(async () => { found[0].props.onPress(); });
+    expect(mockSwitchMode).toHaveBeenCalledWith('stylist');
+  });
+
+  it('keeps the Stylists cell beside it, for the client side', async () => {
+    signIn();
+    mockAccountMode = { currentMode: 'user', stylistAllowed: true };
+    const tree = await mount();
+    expect(byLabel(tree, 'Stylists, Work with a stylist').length).toBeGreaterThan(0);
+  });
+
+  it('is never shown to a guest', async () => {
+    mockAccountMode = { currentMode: 'user', stylistAllowed: true };
+    const tree = await mount();
+    expect(cell(tree)).toHaveLength(0);
   });
 });
 

@@ -41,6 +41,7 @@ import { getClothingItems } from '../services/storage';
 import { getSavedOutfits } from '../services/outfitService';
 import { supabase } from '../config/supabase';
 import { PRO_MODES_ENABLED } from '../config/features';
+import { useAccountMode } from '../context/AccountModeContext';
 import { takeProEntry } from '../services/proEntry';
 import { signOut } from '../services/authService';
 import { getBodyProfile } from '../services/profileService';
@@ -161,6 +162,9 @@ const HomeScreen: React.FC = () => {
   // last registered focus callback, and their refocus cases call it to reload the wardrobe.
   const swapBadge = useSwapBadge(isAuthenticated);
   const proBadge = useProBadge(isAuthenticated && PRO_MODES_ENABLED);
+  // A mocked context may supply only some fields; a stylist is someone the server says may use the workspace.
+  const accountMode = useAccountMode();
+  const stylistAllowed = accountMode.stylistAllowed ?? false;
 
   // The first-run prompt left a choice in memory (stylist or client): take it once and open the matching sheet on
   // the Stylists screen.
@@ -264,6 +268,16 @@ const HomeScreen: React.FC = () => {
                   icon: 'color-wand-outline',
                   onPress: () => navigation.navigate('ProHome'),
                 },
+                ...(stylistAllowed
+                  ? [
+                      {
+                        label: 'Workspace',
+                        sub: 'Your clients',
+                        icon: 'briefcase-outline',
+                        onPress: () => { Promise.resolve(accountMode.switchMode?.('stylist')).catch(() => {}); },
+                      },
+                    ]
+                  : []),
               ]
             : []),
         ]

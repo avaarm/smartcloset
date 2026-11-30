@@ -12,7 +12,7 @@
  */
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { RefreshControl, StyleSheet, View } from 'react-native';
+import { Pressable, RefreshControl, StyleSheet, View } from 'react-native';
 import { useFocusEffect, useNavigation } from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/Ionicons';
 import { Button, Card, EmptyState, Screen, Skeleton, Text } from '../ui';
@@ -23,6 +23,7 @@ import ProClientRow from '../components/ProClientRow';
 import ProInvitesSheet from '../components/ProInvitesSheet';
 import ProStylistProfileSheet from '../components/ProStylistProfileSheet';
 import ProTermsSheet from '../components/ProTermsSheet';
+import { useAccountMode } from '../context/AccountModeContext';
 import { useProAccess } from '../hooks/useProAccess';
 import { PRO_STYLIST_BANNER } from '../config/proRules';
 import { listProConnections } from '../services/proService';
@@ -55,6 +56,7 @@ const ProClientsScreen: React.FC = () => {
   const navigation = useNavigation<any>();
   const { theme } = useTheme();
   const { access, refresh } = useProAccess();
+  const { switchMode } = useAccountMode();
 
   const [connections, setConnections] = useState<ProConnectionSummary[] | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -124,6 +126,16 @@ const ProClientsScreen: React.FC = () => {
   const showProfile = ready !== null && stylistRole !== 'update_required';
   const header = (
     <View style={[styles.header, { borderBottomColor: theme.colors.border }]}>
+      <Pressable
+        onPress={() => { Promise.resolve(switchMode?.('user')).catch(() => {}); }}
+        hitSlop={10}
+        style={styles.closetButton}
+        accessibilityRole="button"
+        accessibilityLabel="Back to my closet"
+        accessibilityHint="Leaves the stylist workspace. Your stylist profile stays."
+      >
+        <Icon name="home-outline" size={22} color={theme.colors.text} />
+      </Pressable>
       <Text variant="h3" style={styles.title}>Clients</Text>
       {showProfile ? (
         <Button
@@ -298,6 +310,7 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     borderBottomWidth: 1,
   },
+  closetButton: { marginRight: 12, padding: 4 },
   title: { flex: 1 },
   inviteButton: { marginLeft: 8 },
   banner: { marginBottom: 12 },
