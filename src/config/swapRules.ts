@@ -80,7 +80,7 @@ export const SWAP_TERMS = {
     },
     {
       heading: 'Reports and enforcement',
-      body: 'There is no tolerance for objectionable content or abusive behaviour. Reports are reviewed by a person, aiming for within 24 hours. We may remove listings and suspend accounts that break these rules.',
+      body: 'There is no tolerance for objectionable content or abusive behaviour. Reports are reviewed by a person as soon as we can. We may remove listings and suspend accounts that break these rules.',
     },
     {
       heading: 'Your photos',
@@ -101,7 +101,7 @@ export const SWAP_GUIDELINES = {
     'Keep talking in the app until a swap is accepted.',
   ],
   enforcement:
-    'You can report or block anyone from their listing or from a swap. We review reports, aiming for within 24 hours, and may remove listings or suspend accounts. Blocking is private; they aren’t told.',
+    'You can report or block anyone from their listing or from a swap. We review reports as soon as we can and may remove listings or suspend accounts. Blocking is private; they aren’t told.',
   contact: `Questions or urgent concerns? Email ${SUPPORT_EMAIL}.`,
 } as const;
 

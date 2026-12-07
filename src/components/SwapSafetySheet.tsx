@@ -198,7 +198,7 @@ export const SwapSafetySheet: React.FC<SwapSafetySheetProps> = ({
     body = (
       <View>
         <Text variant="body" color="muted">
-          Thanks for letting us know. We review reports, aiming for within 24 hours. They won’t be told it was you.
+          Thanks for letting us know. We review reports as soon as we can. They won’t be told it was you.
         </Text>
         <Button
           label={`Block ${label}`}

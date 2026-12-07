@@ -76,7 +76,7 @@ const deferred = () => {
   return { promise, resolve, reject };
 };
 
-const THANKS = "Thanks for letting us know. We review reports, as soon as we can. They won't be told it was you.";
+const THANKS = "Thanks for letting us know. We review reports as soon as we can. They won't be told it was you.";
 const BLOCK_TEXT = "They won't be able to message you or see anything you share, and your connection ends. They won't be told.";
 const STOPPED = 'We have stopped sharing your closet with them.';
 

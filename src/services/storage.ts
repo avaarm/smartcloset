@@ -10,6 +10,7 @@ import { removeCloudImages } from './imageStorage';
 import { refreshLegacySampleData } from './sampleDataRefresh';
 import { cleanCareInstructions, cleanSize, isItemCondition } from '../utils/itemCondition';
 import { normalizeImages } from '../utils/itemImages';
+import { newClientRef } from '../utils/swapFormat';
 
 const STORAGE_KEY = '@smartcloset_items';
 const INITIALIZED_KEY = '@smartcloset_initialized_v6';
@@ -243,16 +244,22 @@ const photosOfRow = async (id: string, userId: string): Promise<RowPhotos | null
   return (data as RowPhotos | null) ?? null;
 };
 
-export const saveClothingItem = async (item: ClothingItem): Promise<void> => {
+/**
+ * Saves a new item. Signed in, it resolves with the new row's id, made here so the caller can attach things to
+ * exactly this item (a rating) without searching for it; a guest's save resolves with nothing.
+ */
+export const saveClothingItem = async (item: ClothingItem): Promise<string | void> => {
   try {
     const userId = await getAuthUserId();
     if (!userId) return saveLocalItem(item);
 
+    const id = newClientRef();
     await writeWithoutMissingColumns(
-      mapClothingItemToDb(item, userId),
+      { id, ...mapClothingItemToDb(item, userId) },
       p => supabase.from('clothing_items').insert(p),
       'saving',
     );
+    return id;
   } catch (error) {
     console.error('Error saving clothing item:', error);
     throw error;

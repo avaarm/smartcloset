@@ -1,6 +1,6 @@
 # Swap moderation
 
-Swaps let members show photos and exchange messages. This is how reports are handled. Response target: a person looks at new reports within 24 hours, and says so in the app guidelines and in App Review notes. That is only true while someone is told when reports are waiting (next section).
+Swaps let members show photos and exchange messages. This is how reports are handled. Response target: a person looks at new reports within 24 hours. The app itself promises only "as soon as we can": say 24 hours in the app and in App Review notes once an alert has been seen to arrive. That is only true while someone is told when reports are waiting (next section).
 
 Professional accounts (stylists and their clients) have their own section at the end of this file.
 

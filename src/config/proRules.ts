@@ -191,7 +191,7 @@ export const PRO_STYLIST_TERMS: ProTermsText = {
     },
     {
       heading: 'Reports and enforcement',
-      body: "Anyone you work with can report you. We review reports, as soon as we can. We may pause your invites, suspend or remove your stylist profile or your account, and limit the number of clients while you are new. Suspending someone is always a person's decision.",
+      body: "Anyone you work with can report you. We review reports as soon as we can. We may pause your invites, suspend or remove your stylist profile or your account, and limit the number of clients while you are new. Suspending someone is always a person's decision.",
     },
     {
       heading: 'Ending, and deleting',
@@ -234,7 +234,7 @@ export const PRO_CLIENT_TERMS: ProTermsText = {
     },
     {
       heading: 'Reports and enforcement',
-      body: 'We do not tolerate harassment or objectionable content. We review reports, as soon as we can, and may suspend accounts.',
+      body: 'We do not tolerate harassment or objectionable content. We review reports as soon as we can and may suspend accounts.',
     },
     {
       heading: 'Contact',
@@ -329,7 +329,7 @@ export const PRO_CLOSED_BY_ME = 'You ended this connection.';
 export const PRO_CLOSED_BY_THEM = 'This connection has ended.';
 
 export const PRO_REPORT_THANKS =
-  "Thanks for letting us know. We review reports, as soon as we can. They won't be told it was you.";
+  "Thanks for letting us know. We review reports as soon as we can. They won't be told it was you.";
 
 export const PRO_BLOCK_EXPLANATION =
   "They won't be able to message you or see anything you share, and your connection ends. They won't be told.";

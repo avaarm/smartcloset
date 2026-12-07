@@ -72,7 +72,7 @@ const deferred = () => {
   return { promise, resolve, reject };
 };
 
-const THANKS = 'Thanks for letting us know. We review reports, aiming for within 24 hours. They won’t be told it was you.';
+const THANKS = 'Thanks for letting us know. We review reports as soon as we can. They won’t be told it was you.';
 const BLOCK_TEXT = 'They won’t be able to see your pieces or message you, and any open swaps with them end. They won’t be told.';
 
 beforeEach(() => {
