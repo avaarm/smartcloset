@@ -523,7 +523,7 @@ There is no sixth tab. Every `navigate()` the swap screens make is to a route re
 | --- | --- | --- |
 | `src/components/SwapPhoto.tsx` (written, Appendix C) | `{ path?: string \| null; style?; accessibilityLabel? }` | Signs the path, shows a placeholder while loading, when there is no photo or when it cannot be signed; on an image error asks for a fresh link once, then shows the placeholder |
 | `src/components/SwapStatusBadge.tsx` (written, Appendix C) | `{ status; closedReason?; role }` | `Badge` with `statusLabel`; tone info, accent, success or neutral |
-| `src/components/SwapSafetySheet.tsx` | `{ visible; refType: 'listing' \| 'swap'; refId: string; label: string; messageId?: number; onClose; onBlocked }` | One `Sheet` with steps menu, reason, details, reported, block (same pattern as `UserSafetySheet`, which is not touched). Menu rows "Report" and "Block". Reasons from `SWAP_REPORT_REASONS`. Details: multiline, 500 characters, `keyboardDoneProps`, `KeyboardLift`, one `KeyboardDoneBar`, accessibility label "Report details". Calls `reportSwapContent` and `blockSwapMember` only. Report thanks text: "Thanks for letting us know. We review reports, aiming for within 24 hours. They won't be told it was you." Block text: "They won't be able to see your pieces or message you, and any open swaps with them end. They won't be told." A session counter ignores results that arrive after the sheet was dismissed. Errors come from `swapErrorMessage` |
+| `src/components/SwapSafetySheet.tsx` | `{ visible; refType: 'listing' \| 'swap'; refId: string; label: string; messageId?: number; onClose; onBlocked }` | One `Sheet` with steps menu, reason, details, reported, block (same pattern as `UserSafetySheet`, which is not touched). Menu rows "Report" and "Block". Reasons from `SWAP_REPORT_REASONS`. Details: multiline, 500 characters, `keyboardDoneProps`, `KeyboardLift`, one `KeyboardDoneBar`, accessibility label "Report details". Calls `reportSwapContent` and `blockSwapMember` only. Report thanks text: "Thanks for letting us know. We review reports as soon as we can. They won't be told it was you." Block text: "They won't be able to see your pieces or message you, and any open swaps with them end. They won't be told." A session counter ignores results that arrive after the sheet was dismissed. Errors come from `swapErrorMessage` |
 | `src/components/SwapGuidelinesSheet.tsx` | `{ visible; onClose }` | `SWAP_GUIDELINES` and `SWAP_SAFETY_TIPS`, "Email support" (`SUPPORT_MAILTO`, alert fallback), "Done" |
 | `src/components/SwapTermsSheet.tsx` | `{ visible; onAccepted; onClose }` | Scrolling `SWAP_TERMS`, "I agree" (`acceptSwapTerms()`, which sends `SWAP_TERMS_VERSION`, the text on screen), "Not now". Opened only in the `needs_terms` state, never in `update_required`. `terms_version_mismatch` (the server changed while the sheet was open) shows "The swap terms were updated. Please reopen swaps." |
 | `src/components/SwapJoinCommunitySheet.tsx` | `{ visible; onJoined; onClose }` | Alias (single line, `returnKeyType="done"`, 3 to 20 characters), two tick rows ("I am 18 or older", the `SWAP_COMMUNITY_SCAN_NOTICE`), a link to the terms, "Join". Shows `alias_taken`, `alias_invalid`, `account_too_new` in plain words |
@@ -5229,7 +5229,7 @@ export const SWAP_TERMS = {
     },
     {
       heading: 'Reports and enforcement',
-      body: 'There is no tolerance for objectionable content or abusive behaviour. Reports are reviewed by a person, aiming for within 24 hours. We may remove listings and suspend accounts that break these rules.',
+      body: 'There is no tolerance for objectionable content or abusive behaviour. Reports are reviewed by a person as soon as we can. We may remove listings and suspend accounts that break these rules.',
     },
     {
       heading: 'Your photos',
@@ -5250,7 +5250,7 @@ export const SWAP_GUIDELINES = {
     'Keep talking in the app until a swap is accepted.',
   ],
   enforcement:
-    'You can report or block anyone from their listing or from a swap. We review reports, aiming for within 24 hours, and may remove listings or suspend accounts. Blocking is private; they aren’t told.',
+    'You can report or block anyone from their listing or from a swap. We review reports as soon as we can and may remove listings or suspend accounts. Blocking is private; they aren’t told.',
   contact: `Questions or urgent concerns? Email ${SUPPORT_EMAIL}.`,
 } as const;
 
